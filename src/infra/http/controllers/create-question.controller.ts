@@ -1,8 +1,8 @@
 import { Body, Controller, Post, UseGuards } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { currentUser } from '../auth/current-user-decorator';
-import type { TokenPayload } from '../auth/jwt.strategy';
+import { PrismaService } from '../../prisma/prisma.service';
+import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
+import { currentUser } from '../../auth/current-user-decorator';
+import type { TokenPayload } from '../../auth/jwt.strategy';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../pipes/zod-validation-pipe';
 
