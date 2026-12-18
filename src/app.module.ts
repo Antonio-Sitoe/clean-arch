@@ -1,8 +1,7 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
-import { PrismaModule } from './prisma.module.js';
+import { PrismaModule } from './prisma/prisma.module';
+import { CreateAccountController } from './controllers/create-account.controller';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,7 +14,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'clean-arch',
     }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [CreateAccountController],
+  providers: [],
 })
 export class AppModule {}
