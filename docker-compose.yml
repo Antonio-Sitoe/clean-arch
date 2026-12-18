@@ -1,0 +1,17 @@
+# configure docker compose for postgresSQL
+services:
+  postgres:
+    image: postgres:latest
+    container_name: nest-clean-pg
+    environment:
+      POSTGRES_USER: nest
+      POSTGRES_PASSWORD: nest
+      POSTGRES_DB: nestdb
+      PGDATA: /data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
