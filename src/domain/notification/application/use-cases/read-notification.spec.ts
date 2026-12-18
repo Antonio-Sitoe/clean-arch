@@ -16,7 +16,7 @@ describe('Send Notification', () => {
   it('should be able to read a notification', async () => {
     const notification = makeNotification();
 
-    inMemoryNotificationsRepository.create(notification);
+    await inMemoryNotificationsRepository.create(notification);
 
     const result = await sut.execute({
       recipientId: notification.recipientId.toString(),
@@ -34,7 +34,7 @@ describe('Send Notification', () => {
       recipientId: new UniqueEntityID('recipient-1'),
     });
 
-    inMemoryNotificationsRepository.create(notification);
+    await inMemoryNotificationsRepository.create(notification);
 
     const result = await sut.execute({
       notificationId: notification.id.toString(),

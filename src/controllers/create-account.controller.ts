@@ -45,7 +45,7 @@ export class CreateAccountController {
       data: {
         email,
         name,
-        password,
+        password: hashedPassword,
       },
     });
   }

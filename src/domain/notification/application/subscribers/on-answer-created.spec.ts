@@ -4,11 +4,7 @@ import { InMemoryAnswerAttachmentsRepository } from 'test/repositories/in-memory
 import { InMemoryAnswersRepository } from 'test/repositories/in-memory-answers-repository';
 import { InMemoryQuestionAttachmentsRepository } from 'test/repositories/in-memory-question-attachments-repository';
 import { InMemoryQuestionsRepository } from 'test/repositories/in-memory-questions-repository';
-import {
-  SendNotificationUseCase,
-  SendNotificationUseCaseRequest,
-  SendNotificationUseCaseResponse,
-} from '../use-cases/send-notification';
+import { SendNotificationUseCase } from '../use-cases/send-notification';
 import { InMemoryNotificationsRepository } from 'test/repositories/in-memory-notifications-repository';
 import { makeQuestion } from 'test/factories/make-question';
 import { MockInstance } from 'vitest';
@@ -51,8 +47,8 @@ describe('On Answer Created', () => {
     const question = makeQuestion();
     const answer = makeAnswer({ questionId: question.id });
 
-    inMemoryQuestionsRepository.create(question);
-    inMemoryAnswersRepository.create(answer);
+    await inMemoryQuestionsRepository.create(question);
+    await inMemoryAnswersRepository.create(answer);
 
     await waitFor(() => {
       expect(sendNotificationExecuteSpy).toHaveBeenCalled();
