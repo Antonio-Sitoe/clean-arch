@@ -1,14 +1,16 @@
-import { QuestionAttachment } from '../../enterprise/entities/question-attachment';
-import { QuestionAttachmentsRepository } from '@/domain/forum/enterprise/repositories/question-attachments-repository';
+import { Injectable } from '@nestjs/common';
+import { QuestionAttachment } from '@/domain/forum/enterprise/entities/question-attachment';
+import { QuestionAttachmentsRepository } from '@/domain/forum/application/repositories/question-attachments-repository';
 
+@Injectable()
 export class PrismaQuestionAttachmentsRepository implements QuestionAttachmentsRepository {
   async findManyByQuestionId(
     questionId: string,
   ): Promise<QuestionAttachment[]> {
-    // Implement the method
+    throw new Error('Not implemented');
   }
 
   async deleteManyByQuestionId(questionId: string): Promise<void> {
-    // Implement the method
+    throw new Error('Not implemented');
   }
 }

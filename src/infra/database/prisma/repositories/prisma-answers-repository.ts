@@ -1,29 +1,31 @@
+import { Injectable } from '@nestjs/common';
 import { PaginationParams } from '@/core/repositories/pagination-params';
-import { Answer } from '../../enterprise/entities/answer';
+import { Answer } from '@/domain/forum/enterprise/entities/answer';
 
-import { AnswersRepository } from '@/domain/forum/enterprise/repositories/answers-repository';
+import { AnswersRepository } from '@/domain/forum/application/repositories/answers-repository';
 
+@Injectable()
 export class PrismaAnswersRepository implements AnswersRepository {
   async findById(id: string): Promise<Answer | null> {
-    // Implement the method
+    throw new Error('Not implemented');
   }
 
   async findManyByQuestionId(
     questionId: string,
     params: PaginationParams,
   ): Promise<Answer[]> {
-    // Implement the method
+    throw new Error('Not implemented');
   }
 
   async create(answer: Answer): Promise<void> {
-    // Implement the method
+    throw new Error('Not implemented');
   }
 
   async save(answer: Answer): Promise<void> {
-    // Implement the method
+    throw new Error('Not implemented');
   }
 
   async delete(answer: Answer): Promise<void> {
-    // Implement the method
+    throw new Error('Not implemented');
   }
 }

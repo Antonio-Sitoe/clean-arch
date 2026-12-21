@@ -1,8 +1,9 @@
 import { Controller, Get, Query, UseGuards } from '@nestjs/common';
-import { PrismaService } from '../../database/prisma/prisma.service';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../pipes/zod-validation-pipe';
+import { FetchRecentQuestionsUseCase } from '../../../domain/forum/application/use-cases/fetch-recent-questions';
+import { QuestionPresenter } from '../presenters/question-presenter';
 
 const pageQueryParamSchema = z
   .string()
@@ -15,21 +16,23 @@ type PageQueryParamSchema = z.infer<typeof pageQueryParamSchema>;
 
 const queryValidationPipe = new ZodValidationPipe(pageQueryParamSchema);
 
-const PER_PAGE = 20;
-
 @Controller('/questions')
 @UseGuards(JwtAuthGuard)
 export class FetchRecentQuestionsController {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly fetchRecentQuestionsUseCase: FetchRecentQuestionsUseCase,
+  ) {}
 
   @Get()
   async handle(@Query('page', queryValidationPipe) page: PageQueryParamSchema) {
-    const questions = await this.prisma.question.findMany({
-      take: PER_PAGE,
-      skip: (page - 1) * PER_PAGE,
-      orderBy: { createdAt: 'desc' },
+    const result = await this.fetchRecentQuestionsUseCase.execute({
+      page,
     });
 
-    return { questions };
+    if (result.isLeft()) {
+      throw Error();
+    }
+    const { questions } = result.value;
+    return { questions: questions.map(QuestionPresenter.toHTTP) };
   }
 }

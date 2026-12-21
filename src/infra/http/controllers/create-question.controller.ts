@@ -1,5 +1,5 @@
 import { Body, Controller, Post, UseGuards } from '@nestjs/common';
-import { PrismaService } from '../../database/prisma/prisma.service';
+import { CreateQuestionUseCase } from '@/domain/forum/application/use-cases/create-question';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { currentUser } from '../../auth/current-user-decorator';
 import type { TokenPayload } from '../../auth/jwt.strategy';
@@ -20,7 +20,7 @@ const bodyValidationPipe = new ZodValidationPipe(createQuestionSchema);
 @Controller('/questions')
 @UseGuards(JwtAuthGuard)
 export class CreateQuestionController {
-  constructor(private readonly prima: PrismaService) {}
+  constructor(private questionUseCase: CreateQuestionUseCase) {}
 
   @Post()
   async handle(
@@ -29,28 +29,12 @@ export class CreateQuestionController {
   ) {
     const { title, content } = body;
     const authorId = user.sub;
-    const slug = this.convertSlug(title);
 
-    await this.prima.question.create({
-      data: {
-        title,
-        content,
-        slug,
-        authorId,
-      },
+    await this.questionUseCase.execute({
+      title,
+      content,
+      authorId,
+      attachmentsIds: [],
     });
-
-    console.log(user.sub);
-    console.log(body);
-  }
-
-  private convertSlug(slug: string) {
-    return slug
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .trim()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-');
   }
 }
