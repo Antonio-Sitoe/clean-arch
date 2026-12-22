@@ -7,7 +7,8 @@ import { PrismaAnswerAttachmentsRepository } from './prisma/repositories/prisma-
 import { PrismaQuestionAttachmentsRepository } from './prisma/repositories/prisma-question-attachments-repository';
 import { PrismaQuestionCommentsRepository } from './prisma/repositories/prisma-question-comments-repository';
 import { QuestionsRepository } from '@/domain/forum/application/repositories/questions-repository';
-import { Question } from '@/domain/forum/enterprise/entities/question';
+import { StudentRepository } from '@/domain/forum/application/repositories/student-repository';
+import { PrismaStudentsRepository } from './prisma/repositories/prisma-students-repository';
 
 @Module({
   imports: [],
@@ -16,6 +17,10 @@ import { Question } from '@/domain/forum/enterprise/entities/question';
     {
       provide: QuestionsRepository,
       useClass: PrismaQuestionsRepository,
+    },
+    {
+      provide: StudentRepository,
+      useClass: PrismaStudentsRepository,
     },
     PrismaAnswersRepository,
     PrismaQuestionAttachmentsRepository,
@@ -26,7 +31,7 @@ import { Question } from '@/domain/forum/enterprise/entities/question';
   exports: [
     PrismaService,
     QuestionsRepository,
-    QuestionsRepository,
+    StudentRepository,
     PrismaAnswersRepository,
     PrismaAnswerCommentsRepository,
     PrismaAnswerAttachmentsRepository,

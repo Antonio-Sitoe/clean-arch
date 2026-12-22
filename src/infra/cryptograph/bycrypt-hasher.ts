@@ -1,6 +1,8 @@
+import { Injectable } from '@nestjs/common';
 import { Hasher } from '@/domain/forum/cryptograph/hasher';
 import * as bcrypt from 'bcryptjs';
 
+@Injectable()
 export class BycryptHasher implements Hasher {
   async hash(value: string): Promise<string> {
     const salt = await bcrypt.genSalt();

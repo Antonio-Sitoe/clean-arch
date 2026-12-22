@@ -1,13 +1,5 @@
-import {
-  Body,
-  ConflictException,
-  Controller,
-  HttpCode,
-  Post,
-  UsePipes,
-} from '@nestjs/common';
-import { PrismaService } from '../../database/prisma/prisma.service';
-import { hash } from 'bcryptjs';
+import { Body, Controller, HttpCode, Post, UsePipes } from '@nestjs/common';
+import { RegisterStudentUseCase } from '@/domain/forum/application/use-cases/register-student';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../pipes/zod-validation-pipe';
 
@@ -21,7 +13,7 @@ type CreateAccountInput = z.infer<typeof createSchema>;
 
 @Controller('/accounts')
 export class CreateAccountController {
-  constructor(private prisma: PrismaService) {}
+  constructor(private registerStudent: RegisterStudentUseCase) {}
 
   @Post()
   @HttpCode(201)
@@ -29,24 +21,16 @@ export class CreateAccountController {
   async handle(@Body() body: CreateAccountInput) {
     const { name, email, password } = createSchema.parse(body);
 
-    const userWithSameEmail = await this.prisma.user.findUnique({
-      where: {
-        email,
-      },
+    const student = await this.registerStudent.execute({
+      name,
+      email,
+      password,
     });
 
-    if (userWithSameEmail) {
-      throw new ConflictException('User with this email already exists');
+    if (student.isLeft()) {
+      throw new Error(student.value.message);
     }
 
-    const hashedPassword = await hash(password, 8);
-
-    await this.prisma.user.create({
-      data: {
-        email,
-        name,
-        password: hashedPassword,
-      },
-    });
+    return student;
   }
 }
