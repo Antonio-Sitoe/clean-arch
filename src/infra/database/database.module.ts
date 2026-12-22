@@ -26,6 +26,7 @@ import { Question } from '@/domain/forum/enterprise/entities/question';
   exports: [
     PrismaService,
     QuestionsRepository,
+    QuestionsRepository,
     PrismaAnswersRepository,
     PrismaAnswerCommentsRepository,
     PrismaAnswerAttachmentsRepository,
