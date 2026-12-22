@@ -1,6 +1,13 @@
-import { Controller, Post, Body, UnauthorizedException } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  UnauthorizedException,
+  BadRequestException,
+} from '@nestjs/common';
 import { z } from 'zod';
 import { AuthenticateStudentUseCase } from '@/domain/forum/application/use-cases/authenticate-student';
+import { WrongCredentialsError } from '@/domain/forum/application/use-cases/error/wrong-credentials-error';
 
 const authenticateSchema = z.object({
   email: z.email(),
@@ -22,7 +29,14 @@ export class AuthenticateController {
     });
 
     if (user.isLeft()) {
-      throw new UnauthorizedException('Invalid credentials');
+      const error = user.value;
+
+      switch (error.constructor) {
+        case WrongCredentialsError:
+          throw new UnauthorizedException(error.message);
+        default:
+          throw new BadRequestException(error.message);
+      }
     }
 
     const accessToken = user.value.access_token;

@@ -1,4 +1,10 @@
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import {
+  BadRequestException,
+  Controller,
+  Get,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../pipes/zod-validation-pipe';
@@ -30,8 +36,9 @@ export class FetchRecentQuestionsController {
     });
 
     if (result.isLeft()) {
-      throw Error();
+      throw new BadRequestException();
     }
+
     const { questions } = result.value;
     return { questions: questions.map(QuestionPresenter.toHTTP) };
   }

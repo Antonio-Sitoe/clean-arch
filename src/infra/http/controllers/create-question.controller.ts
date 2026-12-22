@@ -1,4 +1,10 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { CreateQuestionUseCase } from '@/domain/forum/application/use-cases/create-question';
 import { JwtAuthGuard } from '../../auth/jwt-auth.guard';
 import { currentUser } from '../../auth/current-user-decorator';
@@ -30,11 +36,16 @@ export class CreateQuestionController {
     const { title, content } = body;
     const authorId = user.sub;
 
-    await this.questionUseCase.execute({
+    const result = await this.questionUseCase.execute({
       title,
       content,
       authorId,
       attachmentsIds: [],
     });
+
+    if (result.isLeft()) {
+      throw new BadRequestException();
+    }
+    return result.value;
   }
 }

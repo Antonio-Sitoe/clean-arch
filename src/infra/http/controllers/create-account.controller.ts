@@ -1,4 +1,13 @@
-import { Body, Controller, HttpCode, Post, UsePipes } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpCode,
+  Post,
+  UsePipes,
+  BadRequestException,
+  ConflictException,
+} from '@nestjs/common';
+import { StudentsAlreadyExistsError } from '@/domain/forum/application/use-cases/error/student-already-exists-error';
 import { RegisterStudentUseCase } from '@/domain/forum/application/use-cases/register-student';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../pipes/zod-validation-pipe';
@@ -28,7 +37,14 @@ export class CreateAccountController {
     });
 
     if (student.isLeft()) {
-      throw new Error(student.value.message);
+      const error = student.value;
+
+      switch (error.constructor) {
+        case StudentsAlreadyExistsError:
+          throw new ConflictException(error.message);
+        default:
+          throw new BadRequestException(error.message);
+      }
     }
 
     return student;
